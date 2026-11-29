@@ -20,7 +20,7 @@ func cavityMap(grid []string) []string {
 	cols := len(grid[0])
 	result := make([]string, rows)
 
-	for i := 0; i < rows; i++ {
+	for i := range rows {
 		result[i] = grid[i]
 	}
 
