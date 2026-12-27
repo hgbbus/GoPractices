@@ -35,7 +35,7 @@ Steps:
    You should see the output: `Hello, World!`
 5. To build your Go program into an executable, use:
     ```bash
-    go build . -o my-go-project
+    go build -o my-go-project
     ```
    This will create an executable file named `my-go-project` in your directory. You can run it with:
     ```bash
@@ -51,3 +51,26 @@ Steps:
     go mod tidy
     ```
     This will ensure that your `go.mod` and `go.sum` files are clean and only contain the necessary dependencies for your project.
+
+<br>
+
+**Go module mental model**:
+- A go module can be thought of as a container for a set of related Go packages for a **project**.
+- A go module (project) is created by running `go mod init <module-name>` in the root directory of your project; `<module-name>` doesn't have to be the same as the root directory name; the result of the command is a `go.mod` file in the root directory of your project.
+  - `go.mod` file: This file defines the module's path and its dependencies. It also specifies the Go version used for the module.
+- A go module can contain multiple packages; each **must** be in its own subdirectory. Each package can have its own Go files and can be imported by other packages within the same module or by external modules.
+- A go module can contain multiple `main` packages, each in its own subdirectory. Each `main` package can be built into a separate executable binary.
+  - For example, you can have a `main` package in the root directory of your module, and multiple `main` packages inside their own subdirectories.
+  - It is a common practice to have a `cmd` directory in the root of your module, and each subdirectory inside `cmd` contains a `main` package for a separate executable binary. For example:
+    ```
+    my-go-project/
+    ├── cmd/
+    │   ├── app1/
+    │   │   └── main.go
+    │   └── app2/
+    │       └── main.go
+    ├── pkg/
+    │   └── mypackage/
+    │       └── mypackage.go
+    └── go.mod
+    ```
